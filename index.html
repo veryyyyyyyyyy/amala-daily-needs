@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030603">
+  <title>AMALA DAILY NEEDS | Premium Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- PARTICLE INTRO -->
+<section id="intro">
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="intro-content" id="introContent">
+    <img src="logo.png" class="intro-logo" alt="Amala Daily Needs Logo">
+    <p class="intro-small">NEXT GENERATION SHOPPING EXPERIENCE</p>
+    <h1>AMALA <span>DAILY NEEDS</span></h1>
+    <p class="intro-description">CLICK ANYWHERE TO CREATE YOUR EXPERIENCE</p>
+    <div class="intro-status" id="introStatus">SYSTEM INITIALIZING...</div>
+    <button id="nextBtn">BUILD WEBSITE ↗</button>
+  </div>
+
+  <button id="skipIntro">SKIP INTRO ↗</button>
+  <div class="intro-counter" id="particleCounter">ARROWS: 000</div>
+</section>
+
+<!-- MAIN WEBSITE -->
+<div id="website" hidden>
+
+<header class="header">
+  <a href="#home" class="brand">
+    <img src="logo.png" alt="AMALA DAILY NEEDS Logo">
+    <span>AMALA <b>DAILY NEEDS</b></span>
+  </a>
+
+  <button class="menu-btn" id="menuBtn">☰</button>
+
+  <nav id="navigation">
+    <a href="#home">HOME</a>
+    <a href="#shop">SHOP</a>
+    <a href="#categories">CATEGORIES</a>
+    <a href="#highlights">HIGHLIGHTS</a>
+    <a href="#games">GAMES</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <div class="header-actions">
+    <button id="languageBtn">தமிழ்</button>
+    <button id="cartButton">🛒 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-content reveal">
+    <div class="eyebrow">WELCOME TO YOUR EVERYDAY STORE</div>
+    <h1>AMALA <span>DAILY NEEDS</span></h1>
+    <p>Everyday Essentials, Delivered with Care.</p>
+    <div class="hero-buttons">
+      <a href="#shop" class="primary-btn">EXPLORE PRODUCTS ↗</a>
+      <a href="#contact" class="outline-btn">CONTACT US</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>01</strong><small>YOUR LOCAL STORE</small></div>
+      <div><strong>24/7</strong><small>ONLINE EXPERIENCE</small></div>
+      <div><strong>100%</strong><small>CARE & SERVICE</small></div>
+    </div>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="hero-symbol">A<span>+</span></div>
+    <div class="hero-label">DAILY ESSENTIALS</div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+  <div class="search-box">
+    <span>⌕</span>
+    <input id="searchInput" type="search" placeholder="Search rice, milk, snacks, fruits...">
+    <button id="voiceBtn" aria-label="Voice search">🎙</button>
+    <button id="searchBtn">SEARCH ↗</button>
+  </div>
+  <p id="searchMessage"></p>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="section">
+  <div class="section-heading reveal">
+    <span>EXPLORE OUR STORE</span>
+    <h2>SHOP BY <em>CATEGORY</em></h2>
+    <p>Everything you need, all in one place.</p>
+  </div>
+
+  <div class="category-grid">
+    <button class="category-card reveal" data-category="Groceries"><span>🌾</span><b>Groceries</b></button>
+    <button class="category-card reveal" data-category="Fruits"><span>🍎</span><b>Fruits</b></button>
+    <button class="category-card reveal" data-category="Vegetables"><span>🥕</span><b>Vegetables</b></button>
+    <button class="category-card reveal" data-category="Dairy"><span>🥛</span><b>Dairy</b></button>
+    <button class="category-card reveal" data-category="Snacks"><span>🍪</span><b>Snacks</b></button>
+    <button class="category-card reveal" data-category="Stationery"><span>📚</span><b>Stationery</b></button>
+    <button class="category-card reveal" data-category="Household"><span>🧹</span><b>Household</b></button>
+    <button class="category-card reveal" data-category="Oils"><span>🫙</span><b>Cooking Oils</b></button>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="section shop-section">
+  <div class="section-heading reveal">
+    <span>OUR COLLECTION</span>
+    <h2>EXPLORE <em>PRODUCTS</em></h2>
+    <p>Discover everyday essentials at Amala Daily Needs.</p>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="All">ALL</button>
+    <button class="filter-btn" data-filter="Groceries">GROCERIES</button>
+    <button class="filter-btn" data-filter="Fruits">FRUITS</button>
+    <button class="filter-btn" data-filter="Vegetables">VEGETABLES</button>
+    <button class="filter-btn" data-filter="Dairy">DAIRY</button>
+    <button class="filter-btn" data-filter="Snacks">SNACKS</button>
+    <button class="filter-btn" data-filter="Stationery">STATIONERY</button>
+    <button class="filter-btn" data-filter="Household">HOUSEHOLD</button>
+    <button class="filter-btn" data-filter="Oils">OILS</button>
+  </div>
+
+  <div id="productGrid" class="product-grid"></div>
+  <p id="emptyProducts" hidden>No matching products found.</p>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section id="highlights" class="section">
+  <div class="section-heading reveal">
+    <span>WHY CHOOSE US</span>
+    <h2>STORE <em>HIGHLIGHTS</em></h2>
+  </div>
+  <div class="highlight-grid">
+    <article class="highlight-card reveal"><span>🛍️</span><h3>Daily Essentials</h3><p>Everyday products for your home.</p></article>
+    <article class="highlight-card reveal"><span>📱</span><h3>Easy Enquiry</h3><p>Connect with us through WhatsApp.</p></article>
+    <article class="highlight-card reveal"><span>📍</span><h3>Local Convenience</h3><p>Find our store in Karaikudi.</p></article>
+    <article class="highlight-card reveal"><span>💚</span><h3>Customer Care</h3><p>We value every customer.</p></article>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="section games-section">
+  <div class="section-heading reveal">
+    <span>PLAY & ENJOY</span>
+    <h2>FUN <em>ZONE</em></h2>
+    <p>Take a little break and enjoy our store games!</p>
+  </div>
+
+  <div class="game-grid">
+    <article class="game-card reveal">
+      <div class="game-icon">🧠</div>
+      <h3>MEMORY MATCH</h3>
+      <p>Find matching grocery symbols.</p>
+      <button id="memoryStart" class="primary-btn">PLAY GAME ↗</button>
+      <div id="memoryGame" hidden>
+        <p id="memoryStatus">Find all 6 matching pairs!</p>
+        <div id="memoryBoard" class="memory-board"></div>
+        <button id="memoryReset" class="outline-btn">RESTART</button>
+      </div>
+    </article>
+
+    <article class="game-card reveal">
+      <div class="game-icon">🎯</div>
+      <h3>GROCERY QUIZ</h3>
+      <p>Test your everyday product knowledge.</p>
+      <button id="quizStart" class="primary-btn">START QUIZ ↗</button>
+      <div id="quizGame" hidden>
+        <p id="quizQuestion"></p>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizResult"></p>
+        <button id="quizNext" class="outline-btn" hidden>NEXT QUESTION</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about-section">
+  <div class="about-logo reveal">
+    <img src="logo.png" alt="Original Amala Daily Needs Logo">
+  </div>
+  <div class="about-content reveal">
+    <span>OUR STORY</span>
+    <h2>ABOUT <em>AMALA DAILY NEEDS</em></h2>
+    <p>Welcome to AMALA DAILY NEEDS, your neighbourhood destination for everyday essentials. We aim to make your shopping experience simple and convenient.</p>
+    <p>From groceries and fruits to household essentials and stationery, explore a variety of everyday products in one place.</p>
+    <a href="#contact" class="primary-btn">GET IN TOUCH ↗</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact-section">
+  <div class="section-heading reveal">
+    <span>WE ARE HERE FOR YOU</span>
+    <h2>CONTACT <em>OUR STORE</em></h2>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <h3>AMALA DAILY NEEDS</h3>
+      <p>📍 Mathoor Road, Pon Nagar,<br>Karaikudi - 630003</p>
+      <p>☎ Store Phone: 04565-220475</p>
+      <p>💬 WhatsApp: 7845182007</p>
+      <a href="tel:8610064576" class="care-number">CUSTOMER CARE<br><strong>86-100-64576</strong></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=AMALA+DAILY+NEEDS+Mathoor+Road+Pon+Nagar+Karaikudi+630003" target="_blank" rel="noopener" class="primary-btn">GET DIRECTIONS ↗</a>
+      <a href="https://wa.me/917845182007" target="_blank" rel="noopener" class="outline-btn">WHATSAPP US ↗</a>
+    </div>
+
+    <div class="map-card reveal">
+      <iframe
+        title="AMALA DAILY NEEDS location map"
+        src="https://maps.google.com/maps?q=AMALA%20DAILY%20NEEDS%2C%20Mathoor%20Road%2C%20Pon%20Nagar%2C%20Karaikudi%20630003&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="logo.png" alt="Amala Logo">
+  <h2>AMALA <span>DAILY NEEDS</span></h2>
+  <p>Everyday Essentials, Delivered with Care.</p>
+  <p>© <span id="year"></span> AMALA DAILY NEEDS. All Rights Reserved.</p>
+</footer>
+
+<!-- CART -->
+<div id="cartOverlay" class="cart-overlay">
+  <div class="cart-panel">
+    <button id="closeCart" class="close-cart">✕</button>
+    <h2>YOUR <span>CART</span></h2>
+    <div id="cartItems"></div>
+    <p id="cartSummary">0 items selected</p>
+    <button id="orderWhatsApp" class="primary-btn">ORDER VIA WHATSAPP ↗</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
